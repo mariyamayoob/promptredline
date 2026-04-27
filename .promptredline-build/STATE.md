@@ -1,28 +1,29 @@
 # Build State
-last_updated: 2026-04-27T00:15:00Z
-current_phase: 2_extractor
+last_updated: 2026-04-27T16:25:00Z
+current_phase: 3_diff_rules
 completed:
   - phase_0_setup: done at 7275516
   - phase_1_corpus: done at 433ad70
-in_progress_subagent: extractor-engineer
+  - phase_2_extractor: done at da40272
+in_progress_subagent: diff-rules-engineer
 in_progress_dispatch_prompt: |
-  See conversation — full corpus-aware dispatch sent.
-  Corpus lives at tests/corpus/<scenario>/<pair_id>/{before.txt,after.txt,expected.json}.
-  Idempotence test in tests/test_idempotence.py is xfail(strict=True) and unblocks
-  on landing of `promptredline.extractor.extract` — name MUST match.
-  Skipped corpus tests in tests/test_corpus.py reference `promptredline.extractor.extract` and
-  `promptredline.diff.diff_constraints` — extractor must expose `extract()` so they can land.
+  See conversation. Contract:
+  - promptredline/diff.py exposes diff_constraints(before: list[Constraint], after: list[Constraint]) -> Diff
+  - promptredline/rules/engine.py exposes run(before: str, after: str, prompt_name: str) -> Report
+  - 8 rules PR001..PR008 each in promptredline/rules/<name>.py, < 30 lines each
+  Corpus integration tests at tests/test_corpus.py expect engine.run signature exactly.
 review_cycle: 0
 
 ## Notes
 - Branch: build/v1
 - Python 3.12.10, git 2.49, uv available
-- Shared data contract (Constraint, Diff, Finding, Report) lives in promptredline/models.py;
-  every subagent imports from there. Extending it is allowed if scoped, but no parallel definitions.
-- Agent files in .claude/agents/: cli-action-engineer, diff-rules-engineer, docs-engineer,
-  extractor-engineer, hostile-reviewer, reporter-engineer, test-corpus-engineer.
-- Package installed editable; all 7 runtime deps importable (pydantic 2.13.0).
-- Corpus: 25 pairs across rag_answering(7), agentic_tool_use(7), classifier(5), support_assistant(6).
-  Negatives: 4 pairs (pair_07, 13, 18, 25). Each rule PR001..PR008 covered ≥2 positives + ≥1 negative.
+- Shared data contract (Constraint, Diff, Finding, Report) in promptredline/models.py
+- Polarity / ConstraintType are now StrEnum (3.11+).
+- Extractor verified on pair_02: detects grounding/refusal/citation transitions correctly.
+  One sentence can match multiple constraint types (e.g. "must be grounded" + "strictly prohibited"
+  both fire); diff/rules layer must handle by-type matching cleanly.
+- Corpus tests expect engine.run signature: run(before=..., after=..., prompt_name=...) -> Report
 - Snapshots not pre-populated: harness skips when missing; reporter-engineer regenerates with
-  `UPDATE_SNAPSHOTS=1`. Reviewer must ensure snapshots are checked in by reporter phase.
+  UPDATE_SNAPSHOTS=1.
+- pytest current state: 137 passed, 78 skipped, 0 warnings, 0.4s.
+- ruff + mypy --strict clean across promptredline/.

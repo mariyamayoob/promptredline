@@ -1,15 +1,38 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python -c ' *)",
-      "Bash(python -m pytest --tb=no -q)",
-      "Bash(python -m pytest --tb=line)",
-      "Bash(python -m ruff check promptredline/)",
-      "Bash(python -m ruff check promptredline/extractor.py promptredline/constraints/ promptredline/extractors/)",
-      "Bash(python -m pytest tests/test_idempotence.py -q)",
-      "Bash(python -m ruff check promptredline/extractor.py promptredline/extractors/ promptredline/constraints/)",
-      "Bash(python -m mypy --strict promptredline/extractor.py promptredline/extractors/ promptredline/constraints/)",
-      "Bash(python -m mypy --strict promptredline/)"
+      "Bash(mkdir:*)",
+      "Bash(touch:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(pwd)",
+      "Bash(mv:*)",
+      "Bash(cp:*)",
+      "Bash(rm:*.pyc)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git status)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git checkout:*)",
+      "Bash(git branch:*)",
+      "Bash(pip install:*)",
+      "Bash(uv:*)",
+      "Bash(pytest:*)",
+      "Bash(ruff:*)",
+      "Bash(mypy:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Write",
+      "Edit",
+      "Read"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(rm -rf:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(sudo:*)"
     ]
   }
 }
