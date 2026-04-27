@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ' *)",
+      "Bash(python -m pytest --tb=no -q)",
+      "Bash(python -m pytest --tb=line)",
+      "Bash(python -m ruff check promptredline/)",
+      "Bash(python -m ruff check promptredline/extractor.py promptredline/constraints/ promptredline/extractors/)",
+      "Bash(python -m pytest tests/test_idempotence.py -q)",
+      "Bash(python -m ruff check promptredline/extractor.py promptredline/extractors/ promptredline/constraints/)",
+      "Bash(python -m mypy --strict promptredline/extractor.py promptredline/extractors/ promptredline/constraints/)",
+      "Bash(python -m mypy --strict promptredline/)"
+    ]
+  }
+}

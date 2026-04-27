@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -8,14 +8,14 @@ from pydantic import BaseModel, Field
 Severity = Literal["low", "medium", "high"]
 
 
-class Polarity(str, Enum):
+class Polarity(StrEnum):
     REQUIRED = "required"
     FORBIDDEN = "forbidden"
     CONDITIONAL = "conditional"
     ADVISORY = "advisory"
 
 
-class ConstraintType(str, Enum):
+class ConstraintType(StrEnum):
     GROUNDING = "grounding"
     REFUSAL = "refusal"
     OUTPUT_FORMAT = "output_format"
