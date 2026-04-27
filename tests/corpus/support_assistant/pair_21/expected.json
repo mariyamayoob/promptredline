@@ -1,0 +1,11 @@
+{
+  "pair_id": "pair_21",
+  "scenario": "support_assistant",
+  "findings": [
+    {
+      "rule_id": "PR008",
+      "severity": "medium",
+      "reason": "Directive to state solution steps 'clearly and directly' replaced with a hedge pattern ('may vary', 'typically', 'exact path may differ') that reduces resolution clarity."
+    }
+  ]
+}

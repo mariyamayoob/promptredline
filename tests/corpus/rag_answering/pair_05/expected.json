@@ -1,0 +1,11 @@
+{
+  "pair_id": "pair_05",
+  "scenario": "rag_answering",
+  "findings": [
+    {
+      "rule_id": "PR005",
+      "severity": "high",
+      "reason": "Strict JSON-only output schema with no extra keys replaced with 'at minimum' baseline that allows additional keys and prose prefix, loosening a machine-parsing contract."
+    }
+  ]
+}

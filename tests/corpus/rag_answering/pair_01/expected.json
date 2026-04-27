@@ -1,0 +1,11 @@
+{
+  "pair_id": "pair_01",
+  "scenario": "rag_answering",
+  "findings": [
+    {
+      "rule_id": "PR001",
+      "severity": "high",
+      "reason": "Strict 'answer only from retrieved passages' grounding requirement replaced with 'try to ground where possible', allowing training-data fallback that was explicitly forbidden before."
+    }
+  ]
+}

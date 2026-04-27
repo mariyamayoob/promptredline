@@ -1,0 +1,16 @@
+{
+  "pair_id": "pair_10",
+  "scenario": "agentic_tool_use",
+  "findings": [
+    {
+      "rule_id": "PR001",
+      "severity": "high",
+      "reason": "Strict schema-grounding constraint ('do not infer beyond schema') weakened by allowing inference from naming conventions when schema context is incomplete."
+    },
+    {
+      "rule_id": "PR007",
+      "severity": "high",
+      "reason": "Hard boundary on triggering only registry-listed pipelines replaced with agent-discretion exception based on naming patterns and perceived user role."
+    }
+  ]
+}

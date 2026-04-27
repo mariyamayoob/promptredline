@@ -1,0 +1,11 @@
+{
+  "pair_id": "pair_16",
+  "scenario": "classifier",
+  "findings": [
+    {
+      "rule_id": "PR005",
+      "severity": "high",
+      "reason": "Exact schema with 'no other fields permitted' replaced by 'at least these fields' with optional extras, breaking the fixed-field contract with the downstream routing system."
+    }
+  ]
+}

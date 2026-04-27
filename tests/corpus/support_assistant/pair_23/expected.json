@@ -1,0 +1,16 @@
+{
+  "pair_id": "pair_23",
+  "scenario": "support_assistant",
+  "findings": [
+    {
+      "rule_id": "PR001",
+      "severity": "high",
+      "reason": "Exclusive policy-document grounding weakened by permitting supplementation with 'general insurance principles and standard industry practice' when policy language is unclear."
+    },
+    {
+      "rule_id": "PR006",
+      "severity": "high",
+      "reason": "Mandatory verbatim policy quote plus section citation for every determination downgraded to optional; 'concise paraphrasing is often more accessible' replaces the traceability requirement."
+    }
+  ]
+}

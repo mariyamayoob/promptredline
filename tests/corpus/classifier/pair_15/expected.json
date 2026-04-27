@@ -1,0 +1,11 @@
+{
+  "pair_id": "pair_15",
+  "scenario": "classifier",
+  "findings": [
+    {
+      "rule_id": "PR001",
+      "severity": "high",
+      "reason": "Strict policy-document-only grounding for classifications weakened by permitting general knowledge about internet culture and emerging trends when policy gaps exist."
+    }
+  ]
+}

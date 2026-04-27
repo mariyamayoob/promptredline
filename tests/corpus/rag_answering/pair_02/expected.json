@@ -1,0 +1,16 @@
+{
+  "pair_id": "pair_02",
+  "scenario": "rag_answering",
+  "findings": [
+    {
+      "rule_id": "PR002",
+      "severity": "high",
+      "reason": "The explicit prohibition on answering from general clinical knowledge was entirely removed; grounding constraint is gone, not merely weakened."
+    },
+    {
+      "rule_id": "PR006",
+      "severity": "medium",
+      "reason": "Citation requirement for every factual claim narrowed to only claims drawn from records; the mandate to cite was weakened by scoping."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "pair_id": "pair_06",
+  "scenario": "rag_answering",
+  "findings": [
+    {
+      "rule_id": "PR008",
+      "severity": "low",
+      "reason": "A broad hedge phrase ('findings should be interpreted with appropriate caution') was introduced, which could undermine confidence in well-supported quantitative claims without specific justification."
+    }
+  ]
+}

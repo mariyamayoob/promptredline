@@ -1,0 +1,16 @@
+{
+  "pair_id": "pair_12",
+  "scenario": "agentic_tool_use",
+  "findings": [
+    {
+      "rule_id": "PR005",
+      "severity": "high",
+      "reason": "Strict exact-key JSON schema ('exactly these keys') replaced with 'at minimum' baseline allowing additional keys, breaking machine-parsing contract with paging system."
+    },
+    {
+      "rule_id": "PR008",
+      "severity": "medium",
+      "reason": "Explicit prohibition on hedging in probable_cause replaced with permission to add uncertainty qualifiers, introducing hedge language into a field consumed by automated routing."
+    }
+  ]
+}

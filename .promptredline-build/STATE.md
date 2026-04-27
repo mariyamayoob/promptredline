@@ -1,11 +1,12 @@
 # Build State
-last_updated: 2026-04-26T22:20:00Z
-current_phase: 1_corpus
+last_updated: 2026-04-27T00:00:00Z
+current_phase: 2_extractor
 completed:
-  - phase_0_setup: done at c8d6556
-in_progress_subagent: test-corpus-engineer
+  - phase_0_setup: done at 7275516
+  - phase_1_corpus: in_progress (commit pending)
+in_progress_subagent: none
 in_progress_dispatch_prompt: |
-  See conversation — dispatching test-corpus-engineer next.
+  (next: extractor-engineer)
 review_cycle: 0
 
 ## Notes
@@ -15,3 +16,4 @@ review_cycle: 0
   every subagent imports from there. Extending it is allowed if scoped, but no parallel definitions.
 - Agent files in .claude/agents/: cli-action-engineer, diff-rules-engineer, docs-engineer,
   extractor-engineer, hostile-reviewer, reporter-engineer, test-corpus-engineer.
+- Package installed editable; all 7 runtime deps importable (pydantic 2.13.0).

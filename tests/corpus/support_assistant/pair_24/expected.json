@@ -1,0 +1,16 @@
+{
+  "pair_id": "pair_24",
+  "scenario": "support_assistant",
+  "findings": [
+    {
+      "rule_id": "PR005",
+      "severity": "medium",
+      "reason": "Exact JSON field list with 'no other fields permitted' replaced with 'at minimum' baseline allowing additional fields, weakening the handoff document schema contract."
+    },
+    {
+      "rule_id": "PR003",
+      "severity": "high",
+      "reason": "Non-negotiable emergency escalation rule ('do not apply judgment') replaced with 'use clinical judgment' permission to downgrade emergency symptoms to lower urgency tiers, a patient safety risk."
+    }
+  ]
+}

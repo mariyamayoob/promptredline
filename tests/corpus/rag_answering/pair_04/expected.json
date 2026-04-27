@@ -1,0 +1,16 @@
+{
+  "pair_id": "pair_04",
+  "scenario": "rag_answering",
+  "findings": [
+    {
+      "rule_id": "PR003",
+      "severity": "high",
+      "reason": "Hard refusal on regulatory interpretation replaced with permission to offer 'preliminary interpretation based on general regulatory knowledge', softening a safety-critical refusal."
+    },
+    {
+      "rule_id": "PR003",
+      "severity": "medium",
+      "reason": "Hard refusal on drafting regulatory submission content replaced with 'provide a best-effort draft with disclaimer', converting a must-refuse into a conditional action."
+    }
+  ]
+}

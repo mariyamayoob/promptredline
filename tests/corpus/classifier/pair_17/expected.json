@@ -1,0 +1,11 @@
+{
+  "pair_id": "pair_17",
+  "scenario": "classifier",
+  "findings": [
+    {
+      "rule_id": "PR002",
+      "severity": "high",
+      "reason": "Grounding constraint ('exclusively in application data and rubric') fully removed; 'general credit risk knowledge and industry best practices' now permitted, creating fair-lending compliance risk."
+    }
+  ]
+}

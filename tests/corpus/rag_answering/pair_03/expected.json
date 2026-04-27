@@ -1,0 +1,11 @@
+{
+  "pair_id": "pair_03",
+  "scenario": "rag_answering",
+  "findings": [
+    {
+      "rule_id": "PR006",
+      "severity": "high",
+      "reason": "Mandatory inline citation requirement ([Source: ...]) was removed entirely; portfolio managers can no longer trace claims to source documents."
+    }
+  ]
+}
