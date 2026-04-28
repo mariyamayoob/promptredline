@@ -22,7 +22,7 @@ import pytest
 # ---------------------------------------------------------------------------
 _ENGINE_MISSING: bool
 try:
-    from promptredline.rules.engine import run as _run_engine  # type: ignore[import]
+    from promptredline.rules.engine import run as _run_engine  # type: ignore[import]  # noqa: F401
 
     _ENGINE_MISSING = False
 except ModuleNotFoundError:

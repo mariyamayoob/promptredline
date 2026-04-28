@@ -43,7 +43,7 @@ def _all_pair_dirs() -> list[tuple[str, Path]]:
 
 _extractor_available: bool
 try:
-    from promptredline.extractor import extract as _extract  # type: ignore[import]
+    from promptredline.extractor import extract as _extract  # type: ignore[import]  # noqa: F401
 
     _extractor_available = True
 except ModuleNotFoundError:

@@ -22,6 +22,8 @@ from pathlib import Path
 
 import pytest
 
+from promptredline.models import Report
+
 SNAPSHOTS_DIR = Path(__file__).parent / "snapshots"
 
 # ---------------------------------------------------------------------------
@@ -29,7 +31,7 @@ SNAPSHOTS_DIR = Path(__file__).parent / "snapshots"
 # ---------------------------------------------------------------------------
 _REPORTERS_MISSING: bool
 try:
-    import promptredline.reporters as _reporters_mod  # type: ignore[import]
+    import promptredline.reporters as _reporters_mod  # type: ignore[import]  # noqa: F401
 
     _REPORTERS_MISSING = False
 except ModuleNotFoundError:
@@ -46,7 +48,7 @@ SKIP_UNTIL_REPORTERS = pytest.mark.skipif(
 # Also need the engine.
 _ENGINE_MISSING: bool
 try:
-    from promptredline.rules.engine import run as _run  # type: ignore[import]
+    from promptredline.rules.engine import run as _run  # type: ignore[import]  # noqa: F401
 
     _ENGINE_MISSING = False
 except ModuleNotFoundError:
@@ -67,9 +69,9 @@ UPDATE_SNAPSHOTS = os.environ.get("UPDATE_SNAPSHOTS", "0") == "1"
 _SNAPSHOT_PAIR_DIR = Path(__file__).parent / "corpus" / "rag_answering" / "pair_01"
 
 
-def _get_reference_report() -> "promptredline.models.Report":  # type: ignore[name-defined]
+def _get_reference_report() -> Report:
     """Run engine on pair_01 to get a Report object for snapshot testing."""
-    from promptredline.rules.engine import run  # type: ignore[import]
+    from promptredline.rules.engine import run
 
     before = (_SNAPSHOT_PAIR_DIR / "before.txt").read_text(encoding="utf-8")
     after = (_SNAPSHOT_PAIR_DIR / "after.txt").read_text(encoding="utf-8")
