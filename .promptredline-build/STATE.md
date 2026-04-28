@@ -1,19 +1,19 @@
 # Build State
-last_updated: 2026-04-27T22:45:00Z
-current_phase: 4_reporter
+last_updated: 2026-04-27T23:30:00Z
+current_phase: 5_cli_action
 completed:
   - phase_0_setup: done at 7275516
   - phase_1_corpus: done at 433ad70
   - phase_2_extractor: done at da40272
   - phase_3_diff_rules: done at 73fbba0
-in_progress_subagent: reporter-engineer
+  - phase_4_reporter: done at 53f14a7
+in_progress_subagent: cli-action-engineer
 in_progress_dispatch_prompt: |
-  Owns promptredline/reporters/ (terminal/markdown/json formatters) and snapshot
-  population. Engine.run(before, after, prompt_name) -> Report is live; reporter
-  consumes Report and emits text in three formats. Snapshot harness in
-  tests/test_snapshots.py is gated on `import promptredline.reporters` —
-  currently 3 skipped tests will lift on landing. Snapshots regenerated with
-  UPDATE_SNAPSHOTS=1 then committed.
+  Owns promptredline/cli.py, promptredline/config.py, promptredline.yaml schema,
+  and the GitHub Action (action.yml + composite). Engine + reporters live.
+  CLI: typer-based, reads promptredline.yaml, walks git diff, calls engine,
+  formats via reporter (terminal/markdown/json). Action posts markdown report
+  as PR comment. <10s cold start on 3 prompts.
 review_cycle: 0
 
 ## Notes
