@@ -1,6 +1,6 @@
 # Build State
-last_updated: 2026-04-28T01:00:00Z
-current_phase: 7_review
+last_updated: 2026-04-28T01:30:00Z
+current_phase: SHIPPED
 completed:
   - phase_0_setup: done at 7275516
   - phase_1_corpus: done at 433ad70
@@ -9,19 +9,26 @@ completed:
   - phase_4_reporter: done at 53f14a7
   - phase_5_cli_action: done at 0a70a39
   - phase_6_docs: done at 8f24602
-  - cycle_1_review: REJECT, 9 blockers + 6 nits — patched inline
-in_progress_subagent: hostile-reviewer
-in_progress_dispatch_prompt: |
-  Cycle 2 re-review. Cycle 1 blockers patched: removed dead PRIVACY constraint
-  detector + ConstraintType enum value; cleaned unreachable `"PR003" in fired`
-  clause from PR004 suppression (kept the still-needed PR001/PR002 r_lines
-  branch); deleted unreachable `except Exception` blocks in cli.py; replaced
-  `dict[str, list[Any]]` with `dict[str, list[Finding]]` in both reporters;
-  named `_SNIPPET_CHARS` constant; removed unicode check-mark; tightened hedge
-  rule message; switched README + action.yml install to source-based; rewired
-  test_check_fail_on_high to corpus pair_01; fixed seed.sh / seed.ps1 branch
-  collision via `git init -b base` + `git checkout -b head`.
+  - cycle_1_review: REJECT, 9 blockers + 6 nits — patched at 25808e4
+  - cycle_2_review: ACCEPT — all cycle-1 blockers verified fixed
+in_progress_subagent: null
+in_progress_dispatch_prompt: null
 review_cycle: 2
+
+## Final acceptance state
+- pytest: 269 passed, 0 skipped, 0 failed
+- ruff check: clean across 32 source files
+- mypy --strict: clean across 32 source files
+- All 8 rules PR001..PR008 implemented; each rule module ≤ 30 lines
+- 25 corpus pairs across 4 scenarios passing engine integration tests
+- CLI smoke test: 1.09s on 3 prompts (well under 10s budget)
+- Snapshots: tests/snapshots/{json,markdown,terminal}/pair_01.* checked in
+- Sample repo with seed.sh / seed.ps1 demonstrates a real grounding regression
+
+## Open non-blocking nits (deferred from cycle 2 ACCEPT)
+- README PR008 description still uses the phrase "may dilute" — finding message itself was tightened
+- test_idempotence.py xfail scaffolding is now permanently false-branch (cosmetic)
+- init-copilot stub links to a github.com/promptredline org that does not yet exist
 
 ## Notes
 - Branch: build/v1
