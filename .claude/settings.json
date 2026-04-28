@@ -25,7 +25,8 @@
       "Write",
       "Edit",
       "Read",
-      "Bash(UPDATE_SNAPSHOTS=1 python -m pytest tests/test_snapshots.py::test_json_reporter_snapshot tests/test_snapshots.py::test_markdown_reporter_snapshot tests/test_snapshots.py::test_terminal_reporter_snapshot -xvs)"
+      "Bash(UPDATE_SNAPSHOTS=1 python -m pytest tests/test_snapshots.py::test_json_reporter_snapshot tests/test_snapshots.py::test_markdown_reporter_snapshot tests/test_snapshots.py::test_terminal_reporter_snapshot -xvs)",
+      "Bash(promptredline --help)"
     ],
     "deny": [
       "Bash(git push:*)",

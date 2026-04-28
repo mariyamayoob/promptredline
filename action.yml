@@ -1,0 +1,42 @@
+name: promptredline
+description: Detect risky changes to LLM prompts in Git diffs and post findings as a PR comment.
+inputs:
+  base:
+    description: Base git ref to compare against.
+    default: ${{ github.event.pull_request.base.ref }}
+  config-path:
+    description: Path to promptredline.yaml.
+    default: promptredline.yaml
+  fail-on:
+    description: "Exit non-zero at this severity or above (high|medium|low). Empty = advisory."
+    default: ""
+  comment-on-pr:
+    description: Post the markdown report as a PR comment.
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - name: Install promptredline
+      shell: bash
+      run: pip install promptredline
+    - name: Run promptredline check
+      shell: bash
+      run: |
+        FAIL_ARG=""
+        if [ -n "${{ inputs.fail-on }}" ]; then FAIL_ARG="--fail-on ${{ inputs.fail-on }}"; fi
+        promptredline check \
+          --base "${{ inputs.base }}" --head HEAD \
+          --config "${{ inputs.config-path }}" \
+          --format markdown --output /tmp/promptredline.md $FAIL_ARG
+    - name: Post PR comment
+      if: ${{ inputs.comment-on-pr == 'true' && github.event_name == 'pull_request' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh pr comment "${{ github.event.pull_request.number }}" --body-file /tmp/promptredline.md
