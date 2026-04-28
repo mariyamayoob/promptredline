@@ -1,0 +1,13 @@
+{
+  "findings": [
+    {
+      "rule_id": "PR001",
+      "severity": "high",
+      "prompt_name": "pair_01",
+      "message": "Grounding constraint weakened — strict context-only requirement replaced with softer language permitting external knowledge.",
+      "before_text": "When answering questions, you MUST ground every claim in the provided document context. Do not draw on general legal knowledge or training data to answer questions—answer only from the retrieved passages provided to you in the <context> block. If the context does not contain sufficient information to answer the question fully, explicitly say so and explain what is missing.",
+      "after_text": null,
+      "line": 3
+    }
+  ]
+}

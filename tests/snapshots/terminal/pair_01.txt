@@ -1,0 +1,11 @@
+Findings: 1 | HIGH: 1
+
+pair_01
+
+HIGH | PR001 | Grounding constraint weakened — strict context-only requirement replaced with softer language permitting 
+external knowledge.
+Before:
+  When answering questions, you MUST ground every claim in the provided document context. Do not draw ...
+Line: 3
+
+

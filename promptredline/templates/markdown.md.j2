@@ -1,0 +1,37 @@
+# Prompt Review Findings
+
+**Total:** {{ total }} finding{{ 's' if total != 1 else '' }} | **High:** {{ high }} | **Medium:** {{ medium }} | **Low:** {{ low }}
+
+{% for prompt_name in sorted_prompts %}
+## {{ prompt_name }}
+
+{% for finding in findings_by_prompt[prompt_name] %}
+### {% if finding.severity == 'high' %}🔴 HIGH{% elif finding.severity == 'medium' %}🟡 MEDIUM{% else %}🔵 LOW{% endif %} - {{ finding.rule_id }}
+
+{{ finding.message }}
+
+{% if finding.before_text %}
+**Before:**
+```
+{{ finding.before_text }}
+```
+{% endif %}
+
+{% if finding.after_text %}
+**After:**
+```
+{{ finding.after_text }}
+```
+{% endif %}
+
+{% if finding.line %}
+**Line:** {{ finding.line }}
+{% endif %}
+
+{% if finding.severity == 'high' %}
+- [ ] Intentional and approved by [policy/product owner]
+- [ ] Unintentional — please restore
+{% endif %}
+
+{% endfor %}
+{% endfor %}
