@@ -1,6 +1,6 @@
 # Build State
-last_updated: 2026-04-27T23:55:00Z
-current_phase: 6_docs
+last_updated: 2026-04-28T00:30:00Z
+current_phase: 7_review
 completed:
   - phase_0_setup: done at 7275516
   - phase_1_corpus: done at 433ad70
@@ -8,15 +8,14 @@ completed:
   - phase_3_diff_rules: done at 73fbba0
   - phase_4_reporter: done at 53f14a7
   - phase_5_cli_action: done at 0a70a39
-in_progress_subagent: docs-engineer
+  - phase_6_docs: done at 8f24602
+in_progress_subagent: hostile-reviewer
 in_progress_dispatch_prompt: |
-  Owns README.md (replace placeholder), examples/sample-repo/ with realistic
-  before/after demo, docs/rules.md per-rule reference. Cold-start "fresh user
-  to first finding in <5 minutes" is the gate. CLI is `promptredline check
-  --base <ref> --head <ref> --config promptredline.yaml [--format terminal|
-  markdown|json] [--fail-on high|medium|low]`. Action lives at action.yml
-  (root, not .github/).
-review_cycle: 0
+  Reviews the entire build for shippability per BUILD_PROMPT.md acceptance gates.
+  Returns VERDICT: ACCEPT or VERDICT: REJECT with itemized blockers. 2-3 cycles
+  expected. Lead patches blockers (or re-dispatches relevant subagent) and
+  re-reviews until ACCEPT.
+review_cycle: 1
 
 ## Notes
 - Branch: build/v1
