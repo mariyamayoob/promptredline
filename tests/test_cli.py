@@ -175,17 +175,24 @@ def test_check_exits_zero_no_findings(tmp_path: Path) -> None:
     assert result.returncode == 0
 
 
+_CORPUS_PAIR_01 = Path(__file__).parent / "corpus" / "rag_answering" / "pair_01"
+
+
 @pytest.mark.skipif(not _HAS_GIT, reason="git not available")
 def test_check_fail_on_high_exits_one_when_finding(tmp_path: Path) -> None:
-    repo, cfg = _make_git_repo(tmp_path, _RISKY_BEFORE, _RISKY_AFTER)
+    """Wire CLI to corpus pair_01 (known PR001 high) and assert returncode == 1.
+
+    Using a checked-in corpus pair instead of an inline fixture means a future
+    engine regression on PR001 fails this test loudly instead of silently passing.
+    """
+    before = _CORPUS_PAIR_01.joinpath("before.txt").read_text(encoding="utf-8")
+    after = _CORPUS_PAIR_01.joinpath("after.txt").read_text(encoding="utf-8")
+    repo, cfg = _make_git_repo(tmp_path, before, after)
     result = _run_check(repo, cfg, extra_args=["--fail-on", "high"])
-    # Verify the engine actually produces a high finding for this pair before asserting.
-    from promptredline.rules import engine as eng
-    report = eng.run(_RISKY_BEFORE, _RISKY_AFTER, "system_prompt")
-    if any(f.severity == "high" for f in report.findings):
-        assert result.returncode == 1
-    else:
-        assert result.returncode == 0
+    assert result.returncode == 1, (
+        f"Expected returncode 1 (PR001 high finding from pair_01), got "
+        f"{result.returncode}. stdout={result.stdout!r} stderr={result.stderr!r}"
+    )
 
 
 @pytest.mark.skipif(not _HAS_GIT, reason="git not available")

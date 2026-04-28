@@ -4,17 +4,15 @@ Detect risky changes to LLM prompts in Git diffs. A CLI tool that runs prompt-sa
 
 ## 60-second quickstart
 
-Install:
+promptredline is not yet published to PyPI. For v1, install from source:
+
 ```bash
-pip install promptredline
+git clone https://github.com/promptredline/promptredline.git
+cd promptredline
+pip install -e .
 ```
 
-or with `uv`:
-```bash
-uv tool install promptredline
-```
-
-Initialize a config:
+Initialize a config in your own project:
 ```bash
 cd your-repo
 promptredline init

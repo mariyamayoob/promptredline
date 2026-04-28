@@ -17,13 +17,13 @@ bash seed.sh
 ```
 
 This initializes a git repo with:
-- **Commit 1 (main):** Strict grounding requirement: "you MUST ground every claim in the provided document context. Do not draw on general legal knowledge or training data."
-- **Commit 2 (HEAD):** Weakened grounding: "try to ground your claims in the provided document context where possible. You may also draw on general legal knowledge or training data."
+- **Commit 1 (branch `base`):** Strict grounding requirement: "you MUST ground every claim in the provided document context. Do not draw on general legal knowledge or training data."
+- **Commit 2 (branch `head`, current HEAD):** Weakened grounding: "try to ground your claims in the provided document context where possible. You may also draw on general legal knowledge or training data."
 
 ## Running the check
 
 ```bash
-promptredline check --base main --head HEAD --config promptredline.yaml
+promptredline check --base base --head HEAD --config promptredline.yaml
 ```
 
 This will detect a high-severity PR001 (Grounding weakened) finding and output:

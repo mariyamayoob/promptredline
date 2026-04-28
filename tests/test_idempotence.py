@@ -1,17 +1,11 @@
 """
-Idempotence property test: extract(before) diffed against extract(after) must
-produce an identical constraint set when extract is called again on the result.
+Determinism property test: extract(text) must return the same constraint list
+when called repeatedly on the same input, and corpus pairs whose expected.json
+declares findings must produce non-equal constraint sets between before/after.
 
-Formally: let C1 = extract(before), C2 = extract(after).
-          The diff D = diff(C1, C2) must satisfy:
-          extract(apply(before, D)) == C2
-
-This test is xfail until `promptredline.extractor.extract` is implemented
-(extractor-engineer deliverable).  When that module lands, the xfail marker
-will automatically flip to a pass without requiring changes here — provided the
-implementation satisfies the idempotence property.
-
-Blocking symbol: `promptredline.extractor.extract`
+Together these guard against (a) hidden global state in the extractor and
+(b) corpus pairs whose expected findings cannot be derived from the actual
+extracted constraints.
 """
 
 from __future__ import annotations
@@ -65,13 +59,7 @@ except ModuleNotFoundError:
     ids=[p[0] for p in _all_pair_dirs()],
 )
 def test_extract_idempotence(pair_id: str, pair_dir: Path) -> None:
-    """
-    Verify extract → diff → re-extract yields identical constraints.
-
-    If extract(after) == C2 and extract(before) == C1, then the diff between
-    C1 and C2 should be stable: re-extracting from the 'after' text must
-    return exactly C2, with no constraints gained or lost.
-    """
+    """Verify extract is deterministic and that change-bearing pairs differ."""
     from promptredline.extractor import extract  # type: ignore[import]
 
     before_text = (pair_dir / "before.txt").read_text(encoding="utf-8")

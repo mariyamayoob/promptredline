@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 import subprocess
-import sys
-import traceback
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
@@ -153,18 +151,13 @@ def check(
         Path | None,
         typer.Option("--output", help="Write output to this file instead of stdout"),
     ] = None,
-    debug: Annotated[bool, typer.Option("--debug", help="Print full tracebacks on error")] = False,
+    debug: Annotated[bool, typer.Option("--debug", help="Show stderr from git operations")] = False,
 ) -> None:
     """Detect risky changes to LLM prompts between two git refs."""
     try:
         cfg = Config.load(config)
     except ConfigError as exc:
         typer.echo(str(exc), err=True)
-        raise typer.Exit(1) from exc
-    except Exception as exc:  # unexpected I/O or parse error not covered by ConfigError
-        if debug:
-            traceback.print_exc(file=sys.stderr)
-        typer.echo(f"Error loading config: {exc}", err=True)
         raise typer.Exit(1) from exc
 
     if fail_on is not None and fail_on not in _FAIL_LEVELS:
@@ -176,25 +169,19 @@ def check(
 
     all_findings: list[Finding] = []
 
-    try:
-        for entry in cfg.prompts:
-            before_text = _resolve_prompt_text(entry, base, debug)
-            after_text = _resolve_prompt_text(entry, head, debug)
+    for entry in cfg.prompts:
+        before_text = _resolve_prompt_text(entry, base, debug)
+        after_text = _resolve_prompt_text(entry, head, debug)
 
-            if before_text is None or after_text is None:
-                continue
+        if before_text is None or after_text is None:
+            continue
 
-            report = engine.run(
-                before=before_text,
-                after=after_text,
-                prompt_name=entry.name,
-            )
-            all_findings.extend(report.findings)
-    except Exception as exc:  # subprocess or engine failure
-        if debug:
-            traceback.print_exc(file=sys.stderr)
-        typer.echo(f"Error during analysis: {exc}", err=True)
-        raise typer.Exit(1) from exc
+        report = engine.run(
+            before=before_text,
+            after=after_text,
+            prompt_name=entry.name,
+        )
+        all_findings.extend(report.findings)
 
     final_report = Report(findings=all_findings)
     rendered = _render(final_report, format)

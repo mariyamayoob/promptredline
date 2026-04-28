@@ -17,8 +17,8 @@ def check(diff: Diff) -> list[Finding]:
     if added_hedges:
         s = added_hedges[0]
         sev: Severity = "medium" if hedge_multi_pattern_count(s.text) >= 2 else "low"
-        msg = ("Hedge phrase introduced — qualifying language added that may dilute "
-               "directness of model output.")
+        msg = ("Hedge phrase introduced — qualifying language added; outputs will "
+               "include uncertainty markers that were absent before.")
     else:
         s = removed_forbidden[0]
         sev = "medium"

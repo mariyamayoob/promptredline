@@ -1,5 +1,5 @@
 # Build State
-last_updated: 2026-04-28T00:30:00Z
+last_updated: 2026-04-28T01:00:00Z
 current_phase: 7_review
 completed:
   - phase_0_setup: done at 7275516
@@ -9,13 +9,19 @@ completed:
   - phase_4_reporter: done at 53f14a7
   - phase_5_cli_action: done at 0a70a39
   - phase_6_docs: done at 8f24602
+  - cycle_1_review: REJECT, 9 blockers + 6 nits — patched inline
 in_progress_subagent: hostile-reviewer
 in_progress_dispatch_prompt: |
-  Reviews the entire build for shippability per BUILD_PROMPT.md acceptance gates.
-  Returns VERDICT: ACCEPT or VERDICT: REJECT with itemized blockers. 2-3 cycles
-  expected. Lead patches blockers (or re-dispatches relevant subagent) and
-  re-reviews until ACCEPT.
-review_cycle: 1
+  Cycle 2 re-review. Cycle 1 blockers patched: removed dead PRIVACY constraint
+  detector + ConstraintType enum value; cleaned unreachable `"PR003" in fired`
+  clause from PR004 suppression (kept the still-needed PR001/PR002 r_lines
+  branch); deleted unreachable `except Exception` blocks in cli.py; replaced
+  `dict[str, list[Any]]` with `dict[str, list[Finding]]` in both reporters;
+  named `_SNIPPET_CHARS` constant; removed unicode check-mark; tightened hedge
+  rule message; switched README + action.yml install to source-based; rewired
+  test_check_fail_on_high to corpus pair_01; fixed seed.sh / seed.ps1 branch
+  collision via `git init -b base` + `git checkout -b head`.
+review_cycle: 2
 
 ## Notes
 - Branch: build/v1

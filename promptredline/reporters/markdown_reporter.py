@@ -1,11 +1,10 @@
 """Markdown reporter: outputs findings as formatted markdown with intent UX."""
 
 from pathlib import Path
-from typing import Any
 
 from jinja2 import Environment, FileSystemLoader
 
-from promptredline.models import Report
+from promptredline.models import Finding, Report
 
 
 def render(report: Report) -> str:
@@ -22,7 +21,7 @@ def render(report: Report) -> str:
     template = env.get_template("markdown.md.j2")
 
     # Group findings by prompt_name
-    findings_by_prompt: dict[str, list[Any]] = {}
+    findings_by_prompt: dict[str, list[Finding]] = {}
     for finding in report.findings:
         if finding.prompt_name not in findings_by_prompt:
             findings_by_prompt[finding.prompt_name] = []

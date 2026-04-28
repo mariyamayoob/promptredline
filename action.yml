@@ -24,7 +24,7 @@ runs:
         python-version: "3.11"
     - name: Install promptredline
       shell: bash
-      run: pip install promptredline
+      run: pip install "${{ github.action_path }}"
     - name: Run promptredline check
       shell: bash
       run: |

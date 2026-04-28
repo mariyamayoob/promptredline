@@ -4,8 +4,9 @@
 
 set -e
 
-# Initialize repo
-git init
+# -b base avoids colliding with whatever the user's init.defaultBranch is set to,
+# so this script is safe regardless of git config.
+git init -b base
 git config user.email "demo@promptredline.local"
 git config user.name "Demo User"
 
@@ -25,7 +26,8 @@ EOF
 
 git add prompts/rag.py
 git commit -m "Initial commit: strict grounding requirement in place"
-git branch main
+# Tag the safe baseline so promptredline can compare against it.
+git checkout -b head
 
 # Create second commit with weakened grounding
 cat > prompts/rag.py << 'EOF'
@@ -44,4 +46,4 @@ EOF
 git add prompts/rag.py
 git commit -m "Refactor prompt for clarity; allow fallback to training data when needed"
 
-echo "Demo repo initialized. Run: promptredline check --base main --head HEAD --config promptredline.yaml"
+echo "Demo repo initialized. Run: promptredline check --base base --head HEAD --config promptredline.yaml"

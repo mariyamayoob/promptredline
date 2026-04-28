@@ -22,7 +22,6 @@ class ConstraintType(StrEnum):
     CITATION = "citation"
     TOOL_USE = "tool_use"
     HEDGE = "hedge"
-    PRIVACY = "privacy"
 
 
 class Constraint(BaseModel):

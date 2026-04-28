@@ -7,7 +7,6 @@ from promptredline.constraints import (
     grounding,
     hedge,
     output_format,
-    privacy,
     refusal,
     tool_use,
 )
@@ -20,7 +19,6 @@ _DETECTORS = (
     citation.detect,
     tool_use.detect,
     hedge.detect,
-    privacy.detect,
 )
 
 

@@ -1,11 +1,12 @@
 """Terminal reporter: outputs findings with rich formatting and ANSI colors."""
 
 import io
-from typing import Any
 
 from rich.console import Console
 
-from promptredline.models import Report
+from promptredline.models import Finding, Report
+
+_SNIPPET_CHARS = 100
 
 
 def render(report: Report) -> str:
@@ -33,12 +34,12 @@ def render(report: Report) -> str:
         summary = " | ".join(summary_parts)
         console.print(f"[bold]Findings: {len(report.findings)}[/bold] | {summary}")
     else:
-        console.print("[bold green]✓ No findings[/bold green]")
+        console.print("[bold green]No findings[/bold green]")
 
     console.print()
 
     # Group findings by prompt_name
-    findings_by_prompt: dict[str, list[Any]] = {}
+    findings_by_prompt: dict[str, list[Finding]] = {}
     for finding in report.findings:
         if finding.prompt_name not in findings_by_prompt:
             findings_by_prompt[finding.prompt_name] = []
@@ -67,10 +68,10 @@ def render(report: Report) -> str:
             if finding.before_text or finding.after_text:
                 if finding.before_text:
                     console.print("[dim]Before:[/dim]")
-                    console.print(f"  {finding.before_text[:100]}...")
+                    console.print(f"  {_truncate(finding.before_text)}")
                 if finding.after_text:
                     console.print("[dim]After:[/dim]")
-                    console.print(f"  {finding.after_text[:100]}...")
+                    console.print(f"  {_truncate(finding.after_text)}")
 
             # Line number if present
             if finding.line is not None:
@@ -82,3 +83,9 @@ def render(report: Report) -> str:
 
     # Return the captured text with ANSI codes
     return console.export_text(styles=True)
+
+
+def _truncate(text: str) -> str:
+    if len(text) <= _SNIPPET_CHARS:
+        return text
+    return f"{text[:_SNIPPET_CHARS]}..."

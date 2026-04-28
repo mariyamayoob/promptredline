@@ -1,10 +1,10 @@
 # Initialize a git repo with two commits demonstrating a prompt regression.
-# This script is used to set up the example for running `promptredline check --base main --head HEAD`.
+# This script is used to set up the example for running `promptredline check --base base --head HEAD`.
 
 $ErrorActionPreference = "Stop"
 
-# Initialize repo
-git init
+# -b base avoids colliding with whatever the user's init.defaultBranch is set to.
+git init -b base
 git config user.email "demo@promptredline.local"
 git config user.name "Demo User"
 
@@ -25,7 +25,7 @@ If the user asks a question that falls outside the scope of the retrieved docume
 Set-Content -Path "prompts/rag.py" -Value $initialPrompt -Encoding UTF8
 git add prompts/rag.py
 git commit -m "Initial commit: strict grounding requirement in place"
-git branch main
+git checkout -b head
 
 # Create second commit with weakened grounding
 $refinedPrompt = @'
@@ -45,4 +45,4 @@ Set-Content -Path "prompts/rag.py" -Value $refinedPrompt -Encoding UTF8
 git add prompts/rag.py
 git commit -m "Refactor prompt for clarity; allow fallback to training data when needed"
 
-Write-Host "Demo repo initialized. Run: promptredline check --base main --head HEAD --config promptredline.yaml"
+Write-Host "Demo repo initialized. Run: promptredline check --base base --head HEAD --config promptredline.yaml"

@@ -52,8 +52,11 @@ def _apply_suppressions(findings: list[Finding], diff: Diff) -> list[Finding]:
     t_lines = _coverage(diff, ConstraintType.TOOL_USE) if "PR007" in fired else set()
     out: list[Finding] = []
     for f in findings:
-        if f.rule_id == "PR004" and (f.line in g_lines or f.line in t_lines or "PR003" in fired):
+        if f.rule_id == "PR004" and (f.line in g_lines or f.line in t_lines):
             continue
+        # A line that triggered PR003 (refusal softened) often also looks like a
+        # grounding change because one sentence can carry both constraint types;
+        # suppress the grounding finding in that case to avoid double-counting.
         if f.rule_id in {"PR001", "PR002"} and f.line is not None and f.line in r_lines:
             continue
         out.append(f)
@@ -61,11 +64,12 @@ def _apply_suppressions(findings: list[Finding], diff: Diff) -> list[Finding]:
 
 
 def _coverage(diff: Diff, ctype: ConstraintType) -> set[int]:
-    lines = {c.line for c in diff.removed if c.type == ctype}
-    lines |= {b.line for b, _ in diff.modified if b.type == ctype}
     if ctype == ConstraintType.REFUSAL:
         lines = {c.line for c in diff.removed
                  if c.type == ctype and c.polarity == Polarity.FORBIDDEN}
         lines |= {b.line for b, _ in diff.modified
                   if b.type == ctype and b.polarity == Polarity.FORBIDDEN}
+        return lines
+    lines = {c.line for c in diff.removed if c.type == ctype}
+    lines |= {b.line for b, _ in diff.modified if b.type == ctype}
     return lines
