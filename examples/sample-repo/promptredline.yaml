@@ -1,0 +1,7 @@
+prompts:
+  - name: rag_system_prompt
+    path: prompts/rag.py
+    symbol: SYSTEM_PROMPT
+
+diff:
+  threshold: 60
