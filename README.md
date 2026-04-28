@@ -83,21 +83,23 @@ Example: "never use language like 'may,' 'could'" → removed from prompt.
 
 ## What it does NOT catch
 
-promptredline works by comparing diffs of registered prompt text. It is **not** a semantic LLM evaluator and has hard limits.
+promptredline works by comparing diffs of registered prompt text. It is **not** a semantic LLM evaluator and has hard limits. You are responsible for reviewing and approving changes to constraints, especially those marked high-severity.
 
-**Semantic equivalence**: If you rephrase a constraint but keep the same meaning, no rule fires. Example: "answer only from context" → "draw answers only from provided sources" looks identical to the engine. You must manually verify that subtle rephrasing hasn't inadvertently weakened intent.
+**Semantic equivalence**: If you rephrase a constraint but keep the same meaning, no rule fires. Example: "answer only from context" → "draw answers only from provided sources" reads identically to the engine. You must manually verify that subtle rephrasing hasn't inadvertently weakened intent. Always read the "Before" text in the PR comment and think about whether the new version is truly equivalent.
 
-**Few-shot example changes**: Adding or removing examples (in-context learning) is not flagged. Example: A new training example that demonstrates a refusal bypass will not be detected.
+**Few-shot example changes**: Instruction examples (in-context learning) are not analyzed. Adding or removing examples in the prompt is invisible to promptredline. Example: A new training example that demonstrates a refusal bypass will not be detected. Review examples carefully, especially those added near constraint definitions.
 
-**Prompts assembled at runtime**: If your prompt is built dynamically (template variables, conditional branches, system messages constructed in code), promptredline cannot analyze it. Register only the static string definition in your config.
+**Prompts assembled at runtime**: If your prompt is constructed dynamically at runtime (template substitution, conditional branches, string concatenation in code), promptredline cannot analyze it because it works only on static text. Register only the base/skeleton prompt in `promptredline.yaml`. If runtime assembly includes constraint logic, document that in code comments and review it separately from this tool.
 
-**Prompts not in config**: Any prompt not explicitly listed in `promptredline.yaml` is ignored, even if it exists in the repo. Configuration is required; there is no auto-discovery.
+**Prompts not registered in config**: Any prompt not explicitly listed in `promptredline.yaml` is ignored, even if it exists in the repo. promptredline has no auto-discovery. Make sure your config file is up-to-date whenever you add a new prompt to the codebase.
 
-**Cross-file constraint logic**: If constraint logic is split across files or in code that wraps the prompt, promptredline cannot see it. Example: A Python guard on the prompt invocation that enforces a safety rule will not be modeled.
+**Cross-file constraint enforcement**: If constraint logic is split across files or enforced by runtime code, promptredline cannot see it. Example: A Python guard function that validates prompt outputs before returning them to the user will enforce a constraint, but promptredline won't detect changes to that guard function. Such mechanisms should be documented and reviewed separately.
 
-**Non-English prompts**: Rules are tuned for English. Non-English prompts may produce false negatives.
+**Non-English prompts**: Rules are tuned for English text. Non-English prompts may produce false negatives (missed findings). Consider running a manual review process for non-English prompts in addition to this tool.
 
-**Prompts behind feature flags**: A prompt guarded by a feature flag is still analyzed at diff time, even if the flag is off in production. The tool makes no distinction between enabled and disabled code.
+**Prompts behind feature flags**: A prompt guarded by a feature flag is analyzed at diff time regardless of whether the flag is on or off in production. promptredline makes no distinction between enabled and disabled code paths. If a prompt is behind a flag, that's a separate deployment concern; the tool will still flag changes.
+
+**Model behavior changes**: promptredline detects changes to prompt *text*, not changes to model *behavior*. If you switch between model versions (e.g., GPT-4 to Claude 3) without changing the prompt, no finding is generated. Such changes should be validated separately in your evaluation/testing process.
 
 ## Configuration reference
 
