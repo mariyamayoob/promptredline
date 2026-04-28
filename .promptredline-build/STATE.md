@@ -1,19 +1,21 @@
 # Build State
-last_updated: 2026-04-27T23:30:00Z
-current_phase: 5_cli_action
+last_updated: 2026-04-27T23:55:00Z
+current_phase: 6_docs
 completed:
   - phase_0_setup: done at 7275516
   - phase_1_corpus: done at 433ad70
   - phase_2_extractor: done at da40272
   - phase_3_diff_rules: done at 73fbba0
   - phase_4_reporter: done at 53f14a7
-in_progress_subagent: cli-action-engineer
+  - phase_5_cli_action: done at 0a70a39
+in_progress_subagent: docs-engineer
 in_progress_dispatch_prompt: |
-  Owns promptredline/cli.py, promptredline/config.py, promptredline.yaml schema,
-  and the GitHub Action (action.yml + composite). Engine + reporters live.
-  CLI: typer-based, reads promptredline.yaml, walks git diff, calls engine,
-  formats via reporter (terminal/markdown/json). Action posts markdown report
-  as PR comment. <10s cold start on 3 prompts.
+  Owns README.md (replace placeholder), examples/sample-repo/ with realistic
+  before/after demo, docs/rules.md per-rule reference. Cold-start "fresh user
+  to first finding in <5 minutes" is the gate. CLI is `promptredline check
+  --base <ref> --head <ref> --config promptredline.yaml [--format terminal|
+  markdown|json] [--fail-on high|medium|low]`. Action lives at action.yml
+  (root, not .github/).
 review_cycle: 0
 
 ## Notes
